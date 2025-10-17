@@ -1,103 +1,162 @@
-import Image from "next/image";
-
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const demos = [
+    {
+      emoji: '🧠',
+      title: 'SSR - Rendu Serveur',
+      description: 'Fetch côté serveur et HTML pré-rendu',
+      href: '/ssr-demo',
+      color: 'from-blue-500 to-blue-600',
+    },
+    {
+      emoji: '⚡',
+      title: 'RSC - Server Components',
+      description: 'Composants exécutés uniquement sur le serveur',
+      href: '/rsc-demo',
+      color: 'from-purple-500 to-purple-600',
+    },
+    {
+      emoji: '🧩',
+      title: 'Client Components',
+      description: 'Interactivité avec useState et hooks',
+      href: '/client-demo',
+      color: 'from-pink-500 to-pink-600',
+    },
+    {
+      emoji: '🧭',
+      title: 'Routing & Layouts',
+      description: 'Navigation dynamique avec layout persistant',
+      href: '/blog',
+      color: 'from-green-500 to-green-600',
+    },
+    {
+      emoji: '🧰',
+      title: 'API Routes',
+      description: 'Endpoints REST intégrés',
+      href: '/api-demo',
+      color: 'from-yellow-500 to-yellow-600',
+    },
+    {
+      emoji: '⚙️',
+      title: 'Server Actions',
+      description: 'Formulaires sans API route',
+      href: '/server-actions-demo',
+      color: 'from-orange-500 to-orange-600',
+    },
+  ];
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  return (
+    <main className="min-h-screen bg-gradient-to-b from-gray-900 to-gray-800">
+      <div className="p-8 max-w-6xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <h1 className="text-6xl font-bold text-white mb-4">
+            🚀 Next.js App Router Demo
+          </h1>
+          <p className="text-xl text-gray-300 mb-2">
+            Les 10 points clés de Next.js avec le dossier /app
+          </p>
+          <p className="text-gray-400">
+            Cliquez sur une démo pour explorer chaque fonctionnalité
+          </p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+
+        {/* Demos Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+          {demos.map((demo) => (
+            <a
+              key={demo.href}
+              href={demo.href}
+              className="group relative overflow-hidden rounded-xl bg-gray-800 p-6 transition-all hover:scale-105 hover:shadow-2xl cursor-pointer"
+            >
+              {/* Background gradient */}
+              <div
+                className={`absolute inset-0 bg-gradient-to-br ${demo.color} opacity-0 group-hover:opacity-20 transition-opacity`}
+              />
+
+              {/* Content */}
+              <div className="relative z-10">
+                <div className="text-5xl mb-3">{demo.emoji}</div>
+                <h2 className="text-xl font-bold text-white mb-2">
+                  {demo.title}
+                </h2>
+                <p className="text-gray-300 text-sm mb-4">{demo.description}</p>
+
+                <div className="flex items-center text-gray-400 group-hover:text-white transition">
+                  <span className="text-sm font-semibold">Découvrir →</span>
+                </div>
+              </div>
+
+              {/* Hover border */}
+              <div
+                className={`absolute inset-0 rounded-xl bg-gradient-to-br ${demo.color} opacity-0 group-hover:opacity-10 transition-opacity -z-10 blur-xl`}
+              />
+            </a>
+          ))}
+        </div>
+
+        {/* Features Table */}
+        <div className="bg-gray-800 rounded-xl p-8 overflow-x-auto">
+          <h2 className="text-2xl font-bold text-white mb-6">📊 Résumé des fonctionnalités</h2>
+
+          <table className="w-full text-left text-gray-300 text-sm">
+            <thead className="border-b border-gray-600">
+              <tr>
+                <th className="pb-3 font-semibold text-white">Fonctionnalité</th>
+                <th className="pb-3 font-semibold text-white">Description</th>
+                <th className="pb-3 font-semibold text-white">Exécution</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-700">
+              <tr>
+                <td className="py-3 font-semibold">Server Components</td>
+                <td>Code sur serveur, pas de JS au client</td>
+                <td className="text-blue-400">🖥️ Serveur</td>
+              </tr>
+              <tr>
+                <td className="py-3 font-semibold">Client Components</td>
+                <td>Interactivité (useState, événements)</td>
+                <td className="text-pink-400">🌐 Navigateur</td>
+              </tr>
+              <tr>
+                <td className="py-3 font-semibold">Layouts persistants</td>
+                <td>Ne se rechargent pas entre pages</td>
+                <td className="text-green-400">🖥️ Serveur</td>
+              </tr>
+              <tr>
+                <td className="py-3 font-semibold">Streaming SSR</td>
+                <td>Affichage progressif de la page</td>
+                <td className="text-purple-400">🖥️ Serveur</td>
+              </tr>
+              <tr>
+                <td className="py-3 font-semibold">API Routes</td>
+                <td>Endpoints backend intégrés</td>
+                <td className="text-yellow-400">🖥️ Serveur</td>
+              </tr>
+              <tr>
+                <td className="py-3 font-semibold">Server Actions</td>
+                <td>Code serveur depuis formulaires</td>
+                <td className="text-orange-400">🖥️ Serveur</td>
+              </tr>
+              <tr>
+                <td className="py-3 font-semibold">Routing automatique</td>
+                <td>Basé sur l'arborescence /app</td>
+                <td className="text-indigo-400">🖥️ + 🌐</td>
+              </tr>
+              <tr>
+                <td className="py-3 font-semibold">Data Fetching unifié</td>
+                <td>SSR, SSG, ISR dans la même logique</td>
+                <td className="text-cyan-400">🖥️ Serveur</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        {/* Footer */}
+        <div className="mt-12 text-center text-gray-400 text-sm">
+          <p>💡 Utilisez le middleware pour l'authentification et les redirections</p>
+          <p className="mt-2">📚 Consultez la documentation Next.js pour plus de détails</p>
+        </div>
+      </div>
+    </main>
   );
 }
